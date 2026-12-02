@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Página informativa sobre la pérdida de lenguas originarias y la discriminación lingüística en el Perú (2018-2025).">
+<title>Lenguas que se callan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Concepto: reportaje académico con voz propia. Fondo verde-gris frío, tinta profunda,
+   un solo acento (rojo achiote) para lo que se pierde y verde selva para lo que se conserva. */
+:root{
+  --bg:#EEF1EC; --surface:#F8FAF6; --fg:#15211D; --muted:#566660; --line:#CBD3CC;
+  --accent:#B23A1B; --accent-ink:#FFFFFF; --green:#1E6B58; --soft:#DDE4DC; --dot:#C4CCC5;
+  --f-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1815; --surface:#16231F; --fg:#E7EEE9; --muted:#9DB0A8; --line:#2B3C36;
+  --accent:#F0825F; --accent-ink:#1A0C07; --green:#5FC3A6; --soft:#1D2D28; --dot:#2F413A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1815; --surface:#16231F; --fg:#E7EEE9; --muted:#9DB0A8; --line:#2B3C36;
+  --accent:#F0825F; --accent-ink:#1A0C07; --green:#5FC3A6; --soft:#1D2D28; --dot:#2F413A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:1.0625rem;line-height:1.65;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:1.25rem;align-items:center;justify-content:space-between;padding:.7rem 0}
+.brand{font-family:var(--f-display);font-weight:800;text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;overflow-x:auto;min-width:0;font-family:var(--f-mono);font-size:.78rem}
+.nav li a{text-decoration:none;color:var(--muted);white-space:nowrap}
+.nav li a:hover{color:var(--accent)}
+.theme{font-family:var(--f-mono);font-size:.75rem;background:none;color:var(--fg);border:1px solid var(--line);padding:.3rem .6rem;cursor:pointer;border-radius:3px}
+
+/* hero */
+.hero{padding:clamp(2.5rem,7vw,5.5rem) 0 clamp(2rem,5vw,3.5rem);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:end}
+.hero h1{font-size:clamp(2.6rem,7.4vw,5.6rem);font-weight:800;letter-spacing:-.03em;margin:.9rem 0 1.2rem}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:1.2rem;max-width:34em;margin:0}
+.hero .meta{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);margin-top:1.5rem;line-height:1.7}
+.question{border-top:3px solid var(--accent);padding-top:1rem}
+.question p{font-family:var(--f-display);font-size:clamp(1.3rem,2.6vw,1.8rem);line-height:1.2;font-weight:500;margin:.4rem 0 0}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));border-block:1px solid var(--line)}
+.stat{padding:1.6rem 1.4rem 1.6rem 0;min-width:0}
+.stat+.stat{padding-left:1.4rem;border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--f-display);font-size:clamp(2.6rem,6vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.stat:nth-child(2) b{color:var(--accent)}
+.stat span{display:block;margin-top:.6rem;color:var(--muted);font-size:.98rem;line-height:1.45}
+.stat small{display:block;font-family:var(--f-mono);font-size:.72rem;margin-top:.5rem;color:var(--muted)}
+
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1rem,4vw,3rem);margin-bottom:2rem}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;letter-spacing:-.02em}
+.sec-head p{margin:0;max-width:40em;color:var(--muted)}
+
+/* objetivos */
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.5rem}
+.goals div{border-top:1px solid var(--fg);padding-top:.9rem}
+.goals h3{font-size:1.15rem;margin-bottom:.4rem}
+.goals p{margin:0;color:var(--muted);font-size:1rem}
+
+/* hallazgos */
+.finding{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1rem,4vw,3rem);padding:2.2rem 0;border-top:1px solid var(--line)}
+.finding:last-of-type{border-bottom:1px solid var(--line)}
+.finding h3{font-size:clamp(1.3rem,2.4vw,1.75rem);font-weight:700;letter-spacing:-.01em;margin:.5rem 0 .8rem}
+.finding .src{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);line-height:1.6}
+.finding .body p{margin:0 0 1rem;max-width:42em}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 1rem}
+.chip{font-family:var(--f-mono);font-size:.74rem;border:1px solid var(--line);padding:.15rem .55rem;border-radius:999px;color:var(--muted)}
+.takeaway{background:var(--soft);padding:.9rem 1.1rem;font-size:1rem;max-width:42em;margin:0}
+.takeaway b{font-family:var(--f-display)}
+
+/* dot figure */
+.figure{background:var(--surface);border:1px solid var(--line);padding:clamp(1.1rem,3vw,2rem);margin-top:1.4rem}
+.fig-top{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:flex-start}
+.fig-top h4{margin:0;font-family:var(--f-display);font-size:1.1rem}
+.steps{display:flex;flex-wrap:wrap;gap:.4rem}
+.steps button{font-family:var(--f-mono);font-size:.78rem;padding:.4rem .75rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;border-radius:3px;text-align:left}
+.steps button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.dots{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:clamp(4px,1vw,9px);margin:1.4rem 0 1rem;max-width:620px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--dot);transition:background .3s,transform .3s}
+.dots i.on{background:var(--green)}
+.dots i.hit{background:var(--accent);transform:scale(1.25)}
+.fig-cap{margin:0;font-size:1rem;min-height:3.3em;max-width:44em}
+.fig-note{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin:.8rem 0 0}
+.bars{display:grid;gap:.55rem;margin:1.2rem 0 .4rem;max-width:520px}
+.bar{display:grid;grid-template-columns:8.5rem minmax(0,1fr) 2rem;gap:.7rem;align-items:center;font-size:.92rem}
+.bar .t{height:14px;background:var(--dot);position:relative}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--green)}
+.bar b{font-family:var(--f-mono);font-weight:500;text-align:right}
+
+/* ciclo */
+.cycle{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;counter-reset:c;border:1px solid var(--line)}
+.cycle div{padding:1.3rem;background:var(--surface);min-width:0}
+.cycle div+div{border-left:1px solid var(--line)}
+.cycle h3{font-size:1.05rem;margin-bottom:.4rem}
+.cycle p{margin:0;font-size:.96rem;color:var(--muted)}
+.cycle .loss h3{color:var(--accent)}
+.cycle-note{margin:1rem 0 0;font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+
+/* conclusiones */
+.dark{background:var(--fg);color:var(--bg);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.concl{background:var(--fg);color:var(--bg);margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.concl .sec-head p{color:inherit;opacity:.75}
+.concl ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.concl li{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:1rem;padding:1.2rem 0;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.concl li::before{counter-increment:k;content:counter(k);font-family:var(--f-mono);font-size:.9rem;opacity:.65;padding-top:.25rem}
+.concl ol{counter-reset:k}
+.concl li b{font-family:var(--f-display);font-size:1.1rem;display:block;margin-bottom:.15rem}
+.concl .final{margin-top:2rem;font-family:var(--f-display);font-size:clamp(1.3rem,2.8vw,1.9rem);line-height:1.25;max-width:30em}
+
+/* fuentes */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
+th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-family:var(--f-mono);color:var(--accent)}
+.refs{margin:2.4rem 0 0;padding:0;list-style:none;display:grid;gap:.9rem;font-size:.95rem}
+.refs li{padding-left:2rem;text-indent:-2rem;overflow-wrap:anywhere}
+.refs a{color:var(--green)}
+
+/* equipo */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1.2rem 1.5rem;list-style:none;padding:0;margin:0}
+.team li{border-top:1px solid var(--fg);padding-top:.7rem}
+.team b{display:block;font-family:var(--f-display);font-weight:700;line-height:1.25}
+.team span{font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.course{margin-top:2rem;font-size:.95rem;color:var(--muted);max-width:44em}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+
+@media (max-width:760px){
+  .hero,.sec-head,.finding{grid-template-columns:minmax(0,1fr)}
+  .stat+.stat{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .stat{padding-right:0}
+  .cycle div+div{border-left:0;border-top:1px solid var(--line)}
+  .nav ul{display:none}
+  .bar{grid-template-columns:6.8rem minmax(0,1fr) 1.6rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Lenguas que se callan</a>
+    <ul>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#hallazgos">Hallazgos</a></li>
+      <li><a href="#ciclo">Ciclo</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+      <li><a href="#fuentes">Fuentes</a></li>
+    </ul>
+    <button class="theme" id="theme" type="button" aria-label="Cambiar tema">Tema</button>
+  </div>
+</header>
+
+<main class="wrap" id="inicio">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Investigación · Perú 2018–2025</div>
+      <h1>Pérdida de lenguas originarias y <em>discriminación lingüística</em></h1>
+      <p class="lead">Cuando hablar la lengua de la familia trae vergüenza o rechazo, las lenguas dejan de pasar de una generación a otra y con ellas se debilita la identidad cultural de sus hablantes.</p>
+      <div class="meta">Universidad Científica del Sur · Comunicación y Redacción Científica<br>Ciclo 2026-2 · Lima, noviembre de 2026</div>
+    </div>
+    <div class="question">
+      <div class="eyebrow">La pregunta de partida</div>
+      <p>¿Qué sucede cuando una persona siente vergüenza de hablar su lengua materna por temor a ser discriminada?</p>
+    </div>
+  </div>
+
+  <div class="stats" id="contexto" role="list">
+    <div class="stat" role="listitem"><b>16,3 %</b><span>de la población peruana tenía como lengua materna una lengua originaria, sobre todo quechua, aimara y lenguas amazónicas.</span><small>INEI, 2021</small></div>
+    <div class="stat" role="listitem"><b>17 %</b><span>de las personas con lengua materna indígena u originaria dijo haberse sentido discriminada en los últimos doce meses.</span><small>Ministerio de Cultura, 2025</small></div>
+    <div class="stat" role="listitem"><b>5</b><span>estudios centrales analizados, publicados entre 2018 y 2026, que cubren selva, Lima, derecho, tecnología y revitalización.</span><small>Anexo 2 del trabajo</small></div>
+  </div>
+
+  <section>
+    <div class="sec-head">
+      <h2>Qué se quiso entender</h2>
+      <p>El trabajo revisa literatura reciente para responder tres preguntas sobre cómo la discriminación afecta a las lenguas originarias del Perú.</p>
+    </div>
+    <div class="goals">
+      <div><h3>Formas de discriminación</h3><p>Cuáles son las principales formas de discriminación hacia los hablantes de lenguas originarias.</p></div>
+      <div><h3>Factores de abandono</h3><p>Qué factores llevan a que una familia o una comunidad deje de usar su lengua.</p></div>
+      <div><h3>Consecuencias en la identidad</h3><p>Qué efecto tiene esa pérdida en la identidad cultural de las comunidades.</p></div>
+    </div>
+  </section>
+
+  <section id="hallazgos" style="padding-top:0">
+    <div class="sec-head">
+      <h2>Cinco hallazgos</h2>
+      <p>Cada estudio aporta una pieza distinta: identidad, derechos, transmisión familiar, tecnología y revitalización.</p>
+    </div>
+
+    <article class="finding">
+      <div>
+        <div class="eyebrow">Identidad</div>
+        <h3>Elegir una lengua es decir quién eres</h3>
+        <div class="src">Falcón Ccenta (2018)<br>Revista Letras · Selva Central</div>
+      </div>
+      <div class="body">
+        <p>La identidad cultural de un pueblo se expresa en la lengua que sus miembros eligen hablar. Falcón Ccenta estudió las preferencias lingüísticas de poblaciones bilingües asháninka, yanesha y nomatsigenga y su relación con la identidad cultural.</p>
+        <div class="chips"><span class="chip">Encuestas</span><span class="chip">Observación participante</span><span class="chip">Técnica de pares falsos</span><span class="chip">257 colaboradores</span></div>
+        <p class="takeaway"><b>Idea clave.</b> Elegir entre la lengua originaria y el castellano no es solo un asunto de comunicación. Está ligado a cómo las personas se perciben y valoran su pertenencia a la comunidad.</p>
+      </div>
+    </article>
+
+    <article class="finding">
+      <div>
+        <div class="eyebrow">Derechos</div>
+        <h3>Sin derechos, la lengua queda fuera del espacio público</h3>
+        <div class="src">Reyes Capcha (2024)<br>Reseña de <i>Contra el silencio</i>, de A. Panizo (2022)</div>
+      </div>
+      <div class="body">
+        <p>Una lengua no se mantiene viva solo por la voluntad de sus hablantes. También necesita derechos y reconocimiento del Estado. La reseña confronta los argumentos del libro con las políticas públicas y la exclusión de las comunidades indígenas en el Perú.</p>
+        <p class="takeaway"><b>Idea clave.</b> La falta de derechos lingüísticos y de reconocimiento institucional es una forma de discriminación. Margina a los hablantes y debilita el uso de sus lenguas en espacios públicos, educativos y administrativos.</p>
+      </div>
+    </article>
+
+    <article class="finding">
+      <div>
+        <div class="eyebrow">Transmisión</div>
+        <h3>Muchas familias dejan de enseñar el quechua para proteger a sus hijos</h3>
+        <div class="src">Talledo Hernández (2025)<br>Cuadernos de Lingüística Hispánica · Lima</div>
+      </div>
+      <div class="body">
+        <p>La transmisión intergeneracional mantiene viva una lengua, y cuando se interrumpe la lengua queda en riesgo. Lima concentra la mayor población quechuahablante del país por la migración andina. Talledo encuestó cara a cara a 85 universitarios.</p>
+
+        <div class="figure">
+          <div class="fig-top">
+            <h4>85 universitarios de Lima</h4>
+            <div class="steps" role="group" aria-label="Etapas del estudio">
+              <button type="button" data-s="0" aria-pressed="false">Muestra</button>
+              <button type="button" data-s="1" aria-pressed="false">Origen andino</button>
+              <button type="button" data-s="2" aria-pressed="false">Familiares quechuahablantes</button>
+              <button type="button" data-s="3" aria-pressed="true">Aprendió en casa</button>
+            </div>
+          </div>
+          <div class="dots" id="dots" role="img" aria-label="85 puntos: 54 de origen andino, 33 con familiares quechuahablantes y 1 que aprendió quechua en casa"></div>
+          <p class="fig-cap" id="figcap"></p>
+          <p class="fig-note">Cada punto es una persona encuestada. Muestra pequeña, sin relación causal.</p>
+        </div>
+
+        <div class="bars" aria-label="Razones por las que no aprendieron quechua">
+          <div class="eyebrow" style="margin-top:.6rem">13 explicaron por qué no lo aprendieron</div>
+          <div class="bar"><span>Sus padres decidieron no enseñarlo</span><div class="t"><i style="width:53.8%"></i></div><b>7</b></div>
+          <div class="bar"><span>Sus abuelos no lo transmitieron a sus padres</span><div class="t"><i style="width:38.5%"></i></div><b>5</b></div>
+        </div>
+
+        <p style="margin-top:1.2rem">La autora sostiene que muchos migrantes evitan transmitir su lengua como medida de protección, para evitar la marginación y facilitar la integración de sus hijos en una ciudad donde predomina el castellano y persisten los prejuicios hacia lo andino.</p>
+        <p class="takeaway"><b>Idea clave.</b> El temor a la discriminación puede llevar a las familias a dejar de transmitir su lengua. La muestra es pequeña, por lo que el estudio ayuda a comprender el proceso sin demostrar una relación causal.</p>
+      </div>
+    </article>
+
+    <article class="finding">
+      <div>
+        <div class="eyebrow">Tecnología</div>
+        <h3>La inteligencia artificial documenta, pero no reemplaza a la familia</h3>
+        <div class="src">Ramírez Herrera (2026)<br>Revista Syntagmas · revisión de alcance</div>
+      </div>
+      <div class="body">
+        <p>Ramírez Herrera revisó información académica, institucional y periodística sobre proyectos tecnológicos desarrollados entre 2016 y 2024. Identificó ocho iniciativas documentadas y analizó la Estación Científica Chana.</p>
+        <div class="chips"><span class="chip">8 iniciativas</span><span class="chip">2016–2024</span><span class="chip">Estación Científica Chana</span></div>
+        <p class="takeaway"><b>Idea clave.</b> La IA puede ser útil para documentar y difundir las lenguas, siempre que se complemente con educación bilingüe. No sustituye la transmisión que ocurre en la familia, la escuela y la comunidad.</p>
+      </div>
+    </article>
+
+    <article class="finding">
+      <div>
+        <div class="eyebrow">Revitalización</div>
+        <h3>Recuperar una lengua fortalece la identidad</h3>
+        <div class="src">UNESCO (2024)<br>Seminario Internacional sobre Experiencias en Revitalización de Lenguas Indígenas</div>
+      </div>
+      <div class="body">
+        <p>El seminario, organizado por la Oficina Regional de la UNESCO para América Latina y el Caribe junto con otras instituciones, se enmarcó en el Decenio Internacional de las Lenguas Indígenas (2022–2032) de las Naciones Unidas.</p>
+        <div class="chips"><span class="chip">Nidos de lengua</span><span class="chip">Inmersión en primera infancia</span><span class="chip">Enseñanza para adultos</span><span class="chip">Retos políticos e institucionales</span></div>
+        <p class="takeaway"><b>Idea clave.</b> Las experiencias de revitalización muestran que recuperar una lengua fortalece la identidad cultural. Falta que esos espacios se conviertan en políticas públicas permanentes y en transmisión real a las nuevas generaciones.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="ciclo" style="padding-top:2rem">
+    <div class="sec-head">
+      <h2>Cómo se rompe la cadena</h2>
+      <p>Los estudios describen una secuencia. Cada paso refuerza al siguiente.</p>
+    </div>
+    <div class="cycle">
+      <div><h3>Prejuicio</h3><p>El castellano predomina y persisten los prejuicios hacia lo andino y lo indígena.</p></div>
+      <div><h3>Exclusión</h3><p>Sin derechos lingüísticos efectivos, las lenguas pesan poco en escuelas, oficinas y servicios.</p></div>
+      <div><h3>Temor</h3><p>Las familias prefieren no enseñar su lengua para evitar la marginación de sus hijos.</p></div>
+      <div class="loss"><h3>Pérdida</h3><p>La transmisión se interrumpe, la lengua queda en riesgo y la identidad se debilita.</p></div>
+    </div>
+    <p class="cycle-note">Síntesis de los hallazgos 1 a 3. Es una lectura de conjunto, no un modelo causal probado.</p>
+  </section>
+</main>
+
+<section class="concl" id="conclusiones">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Conclusiones</h2>
+      <p>La discriminación lingüística en el Perú, entre 2018 y 2025, contribuye a la pérdida de las lenguas originarias y al debilitamiento de la identidad cultural de sus hablantes.</p>
+    </div>
+    <ol>
+      <li><div><b>La lengua y la pertenencia van juntas.</b>Las preferencias lingüísticas de las comunidades amazónicas bilingües se vinculan con su sentido de pertenencia.</div></li>
+      <li><div><b>Los derechos deben ser efectivos.</b>Su ausencia, junto con la falta de reconocimiento institucional, refuerza la exclusión en los espacios públicos.</div></li>
+      <li><div><b>La transmisión urbana se interrumpe.</b>En Lima, muchas familias optan por no enseñar quechua para evitar la marginación de sus hijos.</div></li>
+      <li><div><b>La IA ayuda si se articula con la escuela.</b>Sirve para documentar y difundir, junto con educación intercultural bilingüe.</div></li>
+      <li><div><b>Revitalizar requiere continuidad.</b>Los nidos de lengua muestran potencial, pero necesitan políticas sostenidas y transmisión intergeneracional.</div></li>
+    </ol>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="fuentes">
+    <div class="sec-head">
+      <h2>Fuentes analizadas</h2>
+      <p>Ficha de las cinco fuentes centrales y referencias bibliográficas del trabajo.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Subtema</th><th>Fuente</th><th>Medio</th><th>Método o enfoque</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Falcón Ccenta (2018)</td><td>Letras (UNMSM), artículo científico</td><td>Encuestas, observación participante y pares falsos; 257 colaboradores</td></tr>
+          <tr><td>2</td><td>Reyes Capcha (2024)</td><td>Letras (UNMSM), reseña</td><td>Análisis crítico-descriptivo, cualitativo</td></tr>
+          <tr><td>3</td><td>Talledo Hernández (2025)</td><td>Cuadernos de Lingüística Hispánica (UPTC), artículo de investigación</td><td>Cualitativo y transversal; encuesta a 85 universitarios</td></tr>
+          <tr><td>4</td><td>Ramírez Herrera (2026)</td><td>Syntagmas (UNSAAC), artículo</td><td>Revisión de alcance; ocho iniciativas (2016–2024)</td></tr>
+          <tr><td>5</td><td>UNESCO (2024)</td><td>UNESCO, página web del seminario</td><td>Descripción de experiencias de revitalización</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="refs">
+      <li>Falcón Ccenta, P. M. (2018). Identidades y preferencias lingüísticas en comunidades de la Selva Central del Perú. <i>Letras</i>, <i>89</i>(129), 128–153. <a href="http://www.scielo.org.pe/scielo.php?script=sci_arttext&amp;pid=S2071-50722018000100006" target="_blank" rel="noopener">Ver artículo</a></li>
+      <li>Instituto Nacional de Estadística e Informática. (2021). Dato sobre lengua materna originaria (16,3 %).</li>
+      <li>Ministerio de Cultura. (2025). Dato sobre discriminación de hablantes de lenguas originarias (17 %).</li>
+      <li>Ramírez Herrera, V. G. (2026). Inteligencia artificial, propuestas de conservación y desafíos estructurales para las lenguas originarias del Perú. <i>Syntagmas</i>, <i>5</i>(1), 1–16. <a href="https://revistas.unsaac.edu.pe/index.php/syntagmas/article/view/2035/2272" target="_blank" rel="noopener">Ver artículo</a></li>
+      <li>Reyes Capcha, J. (2024, 27 de diciembre). Reseña del libro <i>Contra el silencio. Lenguas originarias y justicia lingüística</i>, de A. Panizo. <i>Letras</i>. <a href="https://revistaletras.unmsm.edu.pe/index.php/le/es/article/download/2605/2582?inline=1" target="_blank" rel="noopener">Ver reseña</a></li>
+      <li>Talledo Hernández, S. R. (2025). Lengua y migración: transmisión intergeneracional del quechua en Lima, Perú. <i>Cuadernos de Lingüística Hispánica</i>, (45), e17586. <a href="https://doi.org/10.19053/uptc.0121053X.n45.2025.17586" target="_blank" rel="noopener">doi.org/10.19053/uptc.0121053X.n45.2025.17586</a></li>
+      <li>UNESCO. (2024, 10 de diciembre). <i>Seminario Internacional sobre Experiencias en Revitalización de Lenguas Indígenas</i> [Actualizado el 23 de febrero de 2026]. <a href="https://www.unesco.org/es/articles/revitalizacion-de-lenguas-indigenas-aprendizajes-y-experiencias-compartidas-en-seminario" target="_blank" rel="noopener">Ver página</a></li>
+    </ul>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="sec-head">
+      <h2>Autores</h2>
+      <p>Trabajo final del curso Comunicación y Redacción Científica.</p>
+    </div>
+    <ul class="team">
+      <li><b>Sandoval Degreeff, Naomi</b><span>Psicología</span></li>
+      <li><b>Torres Quiñonez, Liz Gardenia</b><span>Derecho</span></li>
+      <li><b>Raya Vicente, David</b><span>Ingeniería y Ciencia de Datos</span></li>
+      <li><b>Cieza Valqui, Mardely Jasmin</b><span>Derecho</span></li>
+      <li><b>Vasquez Garcia, Jose Gabriel</b><span>Derecho</span></li>
+    </ul>
+    <p class="course">Docente: Urbina Sánchez, Guidmer · Dirección Académica de Cursos Básicos y Humanidades · Universidad Científica del Sur · Ciclo académico 2026-2.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">Página informativa basada en el trabajo final “Pérdida de lenguas originarias y de la identidad cultural debido a la discriminación lingüística en el Perú 2018-2025”. Lima, noviembre de 2026.</div></footer>
+
+<script>
+(function(){
+  // Figura de 85 personas: 1 aprendió en casa, 33 con familiares quechuahablantes, 54 de origen andino, 85 en total
+  var caps=[
+    "Talledo Hernández encuestó a 85 universitarios en Lima.",
+    "54 eran hijos o nietos de personas de origen andino.",
+    "33 de ellos tenían familiares quechuahablantes.",
+    "De esos 33, solo 1 aprendió el idioma en casa."
+  ];
+  var levels=[85,54,33,1];
+  var box=document.getElementById('dots'), cap=document.getElementById('figcap');
+  var dots=[];
+  for(var n=0;n<85;n++){var d=document.createElement('i');box.appendChild(d);dots.push(d);}
+  var btns=document.querySelectorAll('.steps button');
+  function show(s){
+    var lim=levels[s];
+    dots.forEach(function(d,i){
+      d.className = s===3 && i===0 ? 'hit' : (i<lim ? 'on' : '');
+      if(s===3 && i>0 && i<33) d.className='';
+    });
+    if(s===3){ dots[0].className='hit'; for(var i=1;i<33;i++) dots[i].className='on'; for(var j=33;j<85;j++) dots[j].className=''; }
+    cap.textContent=caps[s];
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(+b.dataset.s===s));});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){show(+b.dataset.s);});});
+  show(3);
+
+  // Tema
+  var root=document.documentElement, t=document.getElementById('theme');
+  t.addEventListener('click',function(){
+    var dark = root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+  });
+})();
+</script>
+
+</body>
+</html>
